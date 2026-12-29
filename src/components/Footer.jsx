@@ -15,7 +15,7 @@ export default function Footer() {
 
         <nav className="footer__nav" aria-label="Rodapé">
           <h2 className="footer__h">Navegue</h2>
-          {NAV.slice(0, 4).map((l) => (
+          {NAV.filter((l) => !l.href.endsWith("contato")).map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}
             </a>

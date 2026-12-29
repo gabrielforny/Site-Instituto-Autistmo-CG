@@ -437,7 +437,7 @@ button {
   overflow-x: clip;
 }
 .hero__copy {
-  padding: clamp(2.25rem, 6vw, 4.5rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.75rem, 5vw, 3.5rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
   align-self: center;
 }
 .hero__title {
@@ -468,31 +468,44 @@ button {
   margin-top: 2rem;
 }
 
-.hero__media {
+/* Cartaz oficial da 3ª Caminhada: primeira coisa que o visitante vê */
+.hero__event {
   position: relative;
-  min-height: 380px;
-  height: 52vw;
-  max-height: 520px;
-  margin-left: 1.5rem;
+  margin: 1rem var(--gutter) 0;
 }
-.hero__media img {
-  position: absolute;
-  inset: 0;
+.hero__event img {
+  position: relative;
   z-index: 1;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%;
-  border-radius: 130px 0 0 36px;
+  height: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+  background: #fff;
 }
 .hero__arc {
-  /* mesma curva da foto, deslocada: sobra uma faixa amarela no canto superior esquerdo */
   position: absolute;
   z-index: 0;
-  inset: -1.25rem 1.25rem 0 -1.25rem;
-  border-radius: 130px 0 0 36px;
+  inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+  border-radius: var(--r-lg);
   background: var(--yellow);
-  clip-path: inset(0 40% 0 0);
+}
+.hero__count {
+  position: absolute;
+  z-index: 2;
+  left: 1.25rem;
+  bottom: -1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.45rem 0.95rem 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 10px 22px -10px rgb(19 17 96 / 0.7);
 }
 
 @keyframes rise {
@@ -508,26 +521,24 @@ button {
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    min-height: min(740px, 100svh);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    min-height: min(720px, 100svh);
+  }
+  .hero__title {
+    font-size: clamp(2.4rem, 0.9rem + 3vw, 3.5rem);
   }
   .hero__copy {
+    order: 1;
     padding-left: max(var(--gutter), calc((100vw - 1180px) / 2));
-    padding-right: 2rem;
+    padding-right: 2.5rem;
   }
-  .hero__media {
-    height: auto;
-    max-height: none;
-    margin: 1rem 0 0 -4.5rem;
-  }
-  .hero__media img {
-    border-radius: 70% 0 0 0 / 100% 0 0 0;
-    object-position: 60% 22%;
+  .hero__event {
+    order: 2;
+    margin: 1rem max(var(--gutter), calc((100vw - 1180px) / 2)) 0 0;
   }
   .hero__arc {
-    inset: -1.75rem 1.75rem 0 -1.75rem;
-    border-radius: 70% 0 0 0 / 100% 0 0 0;
-    clip-path: inset(0 30% 0 0);
+    inset: 1.1rem -1.1rem -1.1rem 1.1rem;
   }
 }
 
@@ -901,52 +912,6 @@ button {
   }
   .mission__head {
     margin: 0;
-  }
-}
-
-/* ---------- Galeria ---------- */
-
-.gallery {
-  padding-block: 1rem clamp(3rem, 6vw, 5rem);
-}
-.gallery__head {
-  margin-bottom: 1.25rem;
-}
-.gallery__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  padding-inline: var(--gutter);
-}
-.gallery__row li {
-  height: 170px;
-  overflow: hidden;
-  border-radius: var(--r-md);
-  background: var(--cream-200);
-}
-.gallery__row li:first-child {
-  grid-column: 1 / -1;
-  height: 220px;
-}
-.gallery__row img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s var(--ease);
-}
-.gallery__row li:hover img {
-  transform: scale(1.04);
-}
-@media (min-width: 760px) {
-  .gallery__row {
-    display: flex;
-    gap: 0.75rem;
-  }
-  .gallery__row li,
-  .gallery__row li:first-child {
-    flex: var(--grow) 1 0;
-    min-width: 0;
-    height: clamp(180px, 19vw, 290px);
   }
 }
 

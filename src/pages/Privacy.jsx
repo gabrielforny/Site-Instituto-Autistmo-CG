@@ -15,7 +15,7 @@ export default function Privacy() {
         <div className="container legal__wrap">
           <p className="eyebrow">Privacidade e proteção de dados</p>
           <h1 className="legal__title">Política de Privacidade</h1>
-          <p className="legal__meta">Última atualização: 23 de novembro de 2026</p>
+          <p className="legal__meta">Última atualização: 28 de dezembro de 2026</p>
 
           <p>
             O Instituto Autismo Campo Grande respeita a sua privacidade e trata dados pessoais conforme a Lei
@@ -43,13 +43,20 @@ export default function Privacy() {
               aviso de cookies, para não perguntar novamente a cada visita.
             </li>
             <li>
-              <strong>Dados que você nos envia:</strong> este site não possui formulários. Se você entrar em
-              contato por WhatsApp, e-mail ou Instagram, receberemos as informações que você mesmo
-              compartilhar (por exemplo, nome, telefone e o conteúdo da mensagem).
+              <strong>Dados que você nos envia:</strong> no formulário de voluntariado, nome completo, WhatsApp,
+              e-mail, área de atuação ou profissão, disponibilidade e a descrição de como deseja contribuir. No
+              formulário de parcerias e anúncios, nome, empresa ou instituição, WhatsApp, e-mail, tipo de
+              interesse e mensagem — esses dados vão montar uma mensagem de WhatsApp que só é enviada quando
+              você toca em enviar. Também recebemos o que você compartilhar por WhatsApp, e-mail ou Instagram.
             </li>
             <li>
-              <strong>Grupo de apoio no WhatsApp:</strong> ao entrar no grupo por meio do botão &ldquo;Apoie o
-              Instituto&rdquo;, seu número de telefone e nome de perfil ficam visíveis para os demais
+              <strong>Estatísticas de uso (opcional):</strong> se você aceitar, medimos de forma agregada o uso
+              do site (páginas vistas, origem do acesso, tipo de dispositivo e interações como abrir a página de
+              um parceiro ou tocar em WhatsApp). Nenhum dado digitado nos formulários é enviado à ferramenta
+              de estatísticas.
+            </li>
+            <li>
+              <strong>Grupo de apoio no WhatsApp:</strong> ao entrar no grupo por meio do botão &ldquo;Entrar no grupo de apoio&rdquo;, seu número de telefone e nome de perfil ficam visíveis para os demais
               participantes, conforme as regras do próprio WhatsApp. Você pode sair do grupo quando quiser.
             </li>
           </ul>
@@ -58,16 +65,18 @@ export default function Privacy() {
           <ul>
             <li>Manter o site funcionando e seguro — legítimo interesse (art. 7º, IX, da LGPD).</li>
             <li>Responder mensagens, dúvidas e pedidos de apoio — atendimento a pedido do titular e legítimo interesse.</li>
-            <li>Lembrar suas preferências e, se vierem a existir, ativar estatísticas opcionais — consentimento (art. 7º, I).</li>
+            <li>Organizar o voluntariado e conversar sobre parcerias, patrocínio, anúncios e doações — consentimento e procedimentos preliminares a pedido do titular (art. 7º, I e V).</li>
+            <li>Lembrar suas preferências e medir o uso do site por estatísticas opcionais — consentimento (art. 7º, I).</li>
           </ul>
           <p>Não vendemos dados pessoais e não os usamos para publicidade.</p>
 
           <h2>4. Cookies e armazenamento local</h2>
           <p>
-            Atualmente o site usa apenas armazenamento essencial no seu navegador (o registro da sua escolha
-            de privacidade). Não utilizamos cookies de publicidade nem ferramentas de estatística de
-            terceiros. Caso isso mude, o uso dependerá do seu consentimento e esta política será atualizada.
-            Você pode rever a sua escolha a qualquer momento:{' '}
+            O site usa armazenamento essencial no seu navegador (o registro da sua escolha de privacidade).
+            Não utilizamos cookies de publicidade. Se você aceitar as estatísticas, passamos a usar o Google
+            Analytics 4, que grava cookies de medição agregada e recebe seu endereço IP de forma anonimizada.
+            Sem o seu consentimento, a ferramenta não é carregada. Você pode rever a sua escolha a qualquer
+            momento:{' '}
             <button type="button" className="legal__link" onClick={openCookiePrefs}>
               abrir preferências de cookies
             </button>
@@ -82,7 +91,9 @@ export default function Privacy() {
           <p>Os dados podem ser tratados por prestadores que viabilizam o serviço, sempre no limite necessário:</p>
           <ul>
             <li>provedor de hospedagem do site;</li>
-            <li>WhatsApp e Instagram (Meta) e Gmail (Google), quando você escolhe falar conosco por esses canais — cada um com sua própria política de privacidade.</li>
+            <li>WhatsApp e Instagram (Meta) e Gmail (Google), quando você escolhe falar conosco por esses canais — cada um com sua própria política de privacidade;</li>
+            <li>Google (Google Forms e Planilhas, para receber inscrições de voluntários, e Google Analytics, se você aceitar as estatísticas);</li>
+            <li>estabelecimentos parceiros: ao abrir o WhatsApp, e-mail ou mapa de um parceiro, você passa a conversar diretamente com ele, e os dados que informar ficam sob a política dele — o Instituto não repassa seus dados aos parceiros.</li>
           </ul>
           <p>
             Alguns desses serviços podem armazenar dados em servidores fora do Brasil. Nesses casos, a

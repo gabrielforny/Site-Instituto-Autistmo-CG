@@ -1,0 +1,54 @@
+import reuniao from '../assets/news/subprefeito-reuniao.jpg'
+import reuniaoThumb from '../assets/news/subprefeito-reuniao-thumb.jpg'
+import cartaz from '../assets/event/caminhada-2027.jpg'
+import cartazThumb from '../assets/event/caminhada-2027-800.jpg'
+
+// ---------------------------------------------------------------------------
+// Notícias e eventos. Para publicar, acrescente um objeto no topo da lista (a ordem de
+// exibição é sempre da data mais recente para a mais antiga).
+// type: 'Notícia' | 'Evento' | 'Reunião' | 'Podcast' | 'Ação social' | 'Comunicado'
+// date: AAAA-MM-DD   body: lista de parágrafos   image/thumb: arquivos importados acima
+// ---------------------------------------------------------------------------
+
+export const NEWS_TYPES = ['Notícia', 'Evento', 'Reunião', 'Podcast', 'Ação social', 'Comunicado']
+
+export const NEWS = [
+  {
+    id: 'reuniao-subprefeito-3a-caminhada',
+    type: 'Reunião',
+    date: '2026-12-28',
+    title: 'Instituto Autismo Campo Grande se reúne com subprefeito para alinhar a 3ª Caminhada pela Conscientização do Autismo',
+    summary:
+      'O Instituto esteve no gabinete do subprefeito Bruno Scooby, no Parque Oeste, para alinhar a realização da 3ª Caminhada, prevista para 10 de abril de 2027.',
+    image: reuniao,
+    thumb: reuniaoThumb,
+    imageAlt:
+      'O subprefeito Bruno Scooby entre duas integrantes do Instituto, segurando o livro “O que é o autismo?”',
+    body: [
+      'O Instituto Autismo Campo Grande esteve reunido no gabinete do subprefeito Bruno Scooby, no Parque Oeste, para alinhar a realização da 3ª Caminhada pela Conscientização do Autismo em Campo Grande, prevista para o dia 10 de abril de 2027.',
+      'O encontro também abordou futuras ações voltadas à inclusão e ao desenvolvimento de oportunidades para a comunidade.',
+      'O Instituto agradece ao subprefeito pela receptividade, acolhimento, orientações e apoio à causa.',
+      'Seguimos trabalhando para transformar a conscientização em ações, oportunidades e mais inclusão para todos.',
+    ],
+  },
+  {
+    id: 'salve-a-data-3a-caminhada',
+    type: 'Evento',
+    date: '2026-12-28',
+    title: 'Salve a data: 3ª Caminhada pela Conscientização do Autismo em Campo Grande',
+    summary: 'A 3ª Caminhada acontece em 10 de abril de 2027. Reserve a data e faça parte.',
+    image: cartaz,
+    thumb: cartazThumb,
+    imageAlt: 'Cartaz “Salve esta data”: 3ª Caminhada pela Conscientização do Autismo em Campo Grande, 10 de abril de 2027',
+    body: [
+      'A 3ª Caminhada pela Conscientização do Autismo em Campo Grande acontece em 10 de abril de 2027.',
+      'Reserve a data e convide famílias, amigos e vizinhos. Quem quiser ajudar a realizar o evento pode se inscrever como voluntário, e empresas e instituições podem conversar conosco sobre apoio e parceria.',
+      'Novas informações serão divulgadas por aqui e no Instagram do Instituto.',
+    ],
+  },
+]
+
+export const newsSorted = () => [...NEWS].sort((a, b) => b.date.localeCompare(a.date))
+
+export const formatDateBR = (iso, opts = { day: '2-digit', month: 'long', year: 'numeric' }) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', opts)

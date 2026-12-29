@@ -4,8 +4,10 @@ import About from './components/About'
 import Manifesto from './components/Manifesto'
 import History from './components/History'
 import Mission from './components/Mission'
-import Gallery from './components/Gallery'
 import Values from './components/Values'
+import Partners from './components/Partners'
+import Gallery from './components/Gallery'
+import News from './components/News'
 import Join from './components/Join'
 import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
@@ -23,8 +25,10 @@ export default function App() {
         <Manifesto />
         <History />
         <Mission />
-        <Gallery />
         <Values />
+        <Partners />
+        <Gallery />
+        <News />
         <Join />
       </main>
       <Footer />

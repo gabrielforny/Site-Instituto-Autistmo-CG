@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import logo from '../assets/logo-horizontal.png'
 import Icon from './Icons'
-import { CONTACT, NAV } from '../config'
+import { NAV } from '../config'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -43,11 +43,10 @@ export default function Header() {
         </nav>
 
         <div className="header__actions">
-          <a className="btn btn--outline header__cta" href={CONTACT.whatsappSupportUrl} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--outline header__cta" href="/#participe">
             <Icon name="heart" size={18} />
-            Apoie o Instituto
+            Participe
             <Icon name="arrow" size={16} />
-            <span className="sr-only"> (abre o grupo de apoio no WhatsApp, em nova aba)</span>
           </a>
           <button
             type="button"
@@ -73,13 +72,12 @@ export default function Header() {
         ))}
         <a
           className="drawer__cta"
-          href={CONTACT.whatsappSupportUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/#participe"
+          onClick={close}
           style={{ '--i': NAV.length }}
           tabIndex={open ? 0 : -1}
         >
-          Apoie o Instituto
+          Participe
         </a>
       </nav>
     </div>

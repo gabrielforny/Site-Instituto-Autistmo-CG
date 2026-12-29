@@ -1,0 +1,104 @@
+// ---------------------------------------------------------------------------
+// Parceiros do Instituto. Para incluir um novo estabelecimento, basta acrescentar
+// um objeto em PARTNERS (e, se for uma categoria nova, em PARTNER_CATEGORIES).
+// Nenhum componente ou layout precisa mudar. Campos opcionais podem ser omitidos:
+// o cartão e o modal só exibem o que existir. Modelo completo: docs/CADASTRO-PARCEIROS.md
+//
+// Obrigatórios: id, category, name, summary, whatsapp (ou phone/email/maps/instagram — ao
+//               menos um canal de contato)
+// Opcionais:    featured (aparece no carrossel da página inicial), logoBg, whatsappMessage, shortName, initials (monograma provisório sem logo), logo, photos[], description, services[], benefits[], address{},
+//               phone, email, website, instagram, facebook, maps, hours
+// ---------------------------------------------------------------------------
+
+import maTeamLogo from '../assets/partners/ma-team-logo.jpg'
+
+export const PARTNER_CATEGORIES = [
+  {
+    id: 'clinicas',
+    name: 'Clínicas multidisciplinares',
+    description: 'Atendimento terapêutico e de desenvolvimento para crianças, jovens e adultos.',
+  },
+  {
+    id: 'esportes',
+    name: 'Espaços esportivos',
+    description: 'Atividade física e esporte com acolhimento e possibilidade de inclusão.',
+  },
+]
+
+export const PARTNERS = [
+  {
+    id: 'ma-team',
+    category: 'esportes',
+    name: 'MA Team — Martial Arts e Fitness',
+    shortName: 'MA Team',
+    initials: 'MA',
+    kind: 'Escola de Lutas',
+    featured: true,
+    // Sem logo, o site mostra um monograma provisório com as iniciais.
+    logo: maTeamLogo,
+    logoBg: '#000',
+    photos: [],
+    summary: 'Escola de lutas com aulas individualizadas para crianças autistas e turmas abertas à inclusão.',
+    description:
+      'Escola de lutas e fitness em Campo Grande, parceira do Instituto Autismo Campo Grande, com atenção às necessidades de cada aluno.',
+    services: [],
+    benefits: [
+      'Aulas individualizadas para crianças autistas',
+      'Turmas com possibilidade de inclusão',
+      'Aceita TotalPass e Wellhub',
+    ],
+    address: { street: 'Rua Guerreiro de Farias, 352', district: 'Campo Grande', city: 'Rio de Janeiro', uf: 'RJ' },
+    phone: '',
+    whatsapp: '5521972730177',
+    email: 'mateamoficial@gmail.com',
+    instagram: 'https://www.instagram.com/escolamateam/',
+    maps: 'https://share.google/13GZzpKjDFTS8En7v',
+  },
+]
+
+// ---------------------------------------------------------------------------
+// Utilitários
+// ---------------------------------------------------------------------------
+
+export const partnerWhatsappMessage = (p) =>
+  p.whatsappMessage ||
+  `Olá! Conheci a ${p.shortName || p.name} pelo site do Instituto Autismo Campo Grande e gostaria de saber mais sobre as atividades oferecidas.`
+
+export const formatPhoneBR = (digits) => {
+  const d = String(digits).replace(/\D/g, '').replace(/^55/, '')
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
+  return digits
+}
+
+export const formatAddress = (a) => (a ? a.street || '' : '')
+
+export const formatCity = (a) =>
+  a ? [[a.district, a.city].filter(Boolean).join(' · '), a.uf].filter(Boolean).join('/') : ''
+
+export const partnerInitials = (p) =>
+  p.initials ||
+  (p.shortName || p.name)
+    .split(/\s+/)
+    .filter((w) => /^[\p{L}\d]/u.test(w) && w.length > 1)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('')
+
+// Categorias com parceiros primeiro; as vazias ficam no fim, como "em breve".
+export function partnersByCategory() {
+  return PARTNER_CATEGORIES.map((c) => ({ ...c, partners: PARTNERS.filter((p) => p.category === c.id) })).sort(
+    (a, b) => Number(b.partners.length > 0) - Number(a.partners.length > 0),
+  )
+}
+
+export const categoryName = (id) => PARTNER_CATEGORIES.find((c) => c.id === id)?.name || ''
+
+export const featuredPartners = () => PARTNERS.filter((p) => p.featured)
+
+// Link do Google Maps: o informado pelo parceiro ou, na falta, uma busca pelo endereço.
+export const mapsUrl = (p) =>
+  p.maps ||
+  (p.address
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.address.street, p.address.district, p.address.city, p.address.uf].filter(Boolean).join(', '))}`
+    : '')

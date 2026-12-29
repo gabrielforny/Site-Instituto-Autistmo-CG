@@ -19,9 +19,9 @@ export default function About() {
           <span className="about__arc" aria-hidden="true" />
           <img
             src={foto}
-            alt="Mulher e criança abraçadas, sorrindo, usando cordões com o símbolo do quebra-cabeça"
-            width="560"
-            height="1200"
+            alt="Duas participantes sorrindo, com as camisetas oficiais da 1ª Caminhada pela Conscientização do Autismo"
+            width="480"
+            height="480"
             loading="lazy"
           />
           <PuzzlePiece color="blue" size={70} className="about__piece" />
