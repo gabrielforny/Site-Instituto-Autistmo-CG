@@ -1342,3 +1342,8 @@
     transform: none;
   }
 }
+
+.gedition__more {
+  display: flex;
+  margin: 0.4rem auto 0;
+}

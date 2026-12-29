@@ -20,7 +20,235 @@ import g4t from '../assets/gallery/1a-caminhada/galeria-4-thumb.jpg'
 import g5 from '../assets/gallery/1a-caminhada/galeria-5.jpg'
 import g5t from '../assets/gallery/1a-caminhada/galeria-5-thumb.jpg'
 
+import p1 from '../assets/gallery/2a-caminhada/foto-01.webp'
+import p1t from '../assets/gallery/2a-caminhada/foto-01-thumb.webp'
+import p2 from '../assets/gallery/2a-caminhada/foto-02.webp'
+import p2t from '../assets/gallery/2a-caminhada/foto-02-thumb.webp'
+import p3 from '../assets/gallery/2a-caminhada/foto-03.webp'
+import p3t from '../assets/gallery/2a-caminhada/foto-03-thumb.webp'
+import p4 from '../assets/gallery/2a-caminhada/foto-04.webp'
+import p4t from '../assets/gallery/2a-caminhada/foto-04-thumb.webp'
+import p5 from '../assets/gallery/2a-caminhada/foto-05.webp'
+import p5t from '../assets/gallery/2a-caminhada/foto-05-thumb.webp'
+import p6 from '../assets/gallery/2a-caminhada/foto-06.webp'
+import p6t from '../assets/gallery/2a-caminhada/foto-06-thumb.webp'
+import p7 from '../assets/gallery/2a-caminhada/foto-07.webp'
+import p7t from '../assets/gallery/2a-caminhada/foto-07-thumb.webp'
+import p8 from '../assets/gallery/2a-caminhada/foto-08.webp'
+import p8t from '../assets/gallery/2a-caminhada/foto-08-thumb.webp'
+import p9 from '../assets/gallery/2a-caminhada/foto-09.webp'
+import p9t from '../assets/gallery/2a-caminhada/foto-09-thumb.webp'
+import p10 from '../assets/gallery/2a-caminhada/foto-10.webp'
+import p10t from '../assets/gallery/2a-caminhada/foto-10-thumb.webp'
+import p11 from '../assets/gallery/2a-caminhada/foto-11.webp'
+import p11t from '../assets/gallery/2a-caminhada/foto-11-thumb.webp'
+import p12 from '../assets/gallery/2a-caminhada/foto-12.webp'
+import p12t from '../assets/gallery/2a-caminhada/foto-12-thumb.webp'
+import p13 from '../assets/gallery/2a-caminhada/foto-13.webp'
+import p13t from '../assets/gallery/2a-caminhada/foto-13-thumb.webp'
+import p14 from '../assets/gallery/2a-caminhada/foto-14.webp'
+import p14t from '../assets/gallery/2a-caminhada/foto-14-thumb.webp'
+import p15 from '../assets/gallery/2a-caminhada/foto-15.webp'
+import p15t from '../assets/gallery/2a-caminhada/foto-15-thumb.webp'
+import p16 from '../assets/gallery/2a-caminhada/foto-16.webp'
+import p16t from '../assets/gallery/2a-caminhada/foto-16-thumb.webp'
+import p17 from '../assets/gallery/2a-caminhada/foto-17.webp'
+import p17t from '../assets/gallery/2a-caminhada/foto-17-thumb.webp'
+import p18 from '../assets/gallery/2a-caminhada/foto-18.webp'
+import p18t from '../assets/gallery/2a-caminhada/foto-18-thumb.webp'
+import p19 from '../assets/gallery/2a-caminhada/foto-19.webp'
+import p19t from '../assets/gallery/2a-caminhada/foto-19-thumb.webp'
+import p20 from '../assets/gallery/2a-caminhada/foto-20.webp'
+import p20t from '../assets/gallery/2a-caminhada/foto-20-thumb.webp'
+
 export const EDITIONS = [
+  {
+    id: '2a-caminhada',
+    title: '2ª Caminhada pela Conscientização do Autismo em Campo Grande',
+    photos: [
+      {
+        id: '2a-foto-01',
+        src: p1,
+        thumb: p1t,
+        width: 785,
+        height: 1400,
+        alt: "Grupo de participantes em pé no palco, em frente ao banner da 2ª Caminhada pela Conscientização do Autismo em Campo Grande",
+        caption: "Equipe no palco da 2ª Caminhada",
+      },
+      {
+        id: '2a-foto-02',
+        src: p2,
+        thumb: p2t,
+        width: 785,
+        height: 1400,
+        alt: "Mulher ao lado de um painel sobre o autismo, em frente às arquibancadas",
+        caption: "Conscientização no evento",
+      },
+      {
+        id: '2a-foto-03',
+        src: p3,
+        thumb: p3t,
+        width: 785,
+        height: 1400,
+        alt: "Mulher de camiseta colorida do evento fala ao público",
+        caption: "Palavras ao público",
+      },
+      {
+        id: '2a-foto-04',
+        src: p4,
+        thumb: p4t,
+        width: 785,
+        height: 1400,
+        alt: "Mulher e homem de camisetas coloridas com mãos pintadas conversam durante o evento",
+        caption: "Voz de quem constrói o movimento",
+      },
+      {
+        id: '2a-foto-05',
+        src: p5,
+        thumb: p5t,
+        width: 787,
+        height: 1400,
+        alt: "Dois voluntários sorriem em uma selfie durante o evento",
+        caption: "Voluntários em clima de alegria",
+      },
+      {
+        id: '2a-foto-06',
+        src: p6,
+        thumb: p6t,
+        width: 785,
+        height: 1400,
+        alt: "Pessoa fantasiada de personagem com saia colorida se diverte no evento à noite",
+        caption: "Personagem animando a noite",
+      },
+      {
+        id: '2a-foto-07',
+        src: p7,
+        thumb: p7t,
+        width: 785,
+        height: 1400,
+        alt: "Cão dourado de assistência com colete preto, visto de costas",
+        caption: "Cão de assistência",
+      },
+      {
+        id: '2a-foto-08',
+        src: p8,
+        thumb: p8t,
+        width: 785,
+        height: 1400,
+        alt: "Quatro mulheres de pé no palco, durante a programação do evento",
+        caption: "Programação no palco",
+      },
+      {
+        id: '2a-foto-09',
+        src: p9,
+        thumb: p9t,
+        width: 785,
+        height: 1400,
+        alt: "Mulher e homem conversam ao ar livre, com árvores e o parque ao fundo",
+        caption: "Conversa no parque",
+      },
+      {
+        id: '2a-foto-10',
+        src: p10,
+        thumb: p10t,
+        width: 785,
+        height: 1400,
+        alt: "Dois bonecos de papelão de crianças praticando judô, um com cabelo loiro e óculos e outro com cabelo escuro",
+        caption: "Personagens do evento",
+      },
+      {
+        id: '2a-foto-11',
+        src: p11,
+        thumb: p11t,
+        width: 720,
+        height: 1280,
+        alt: "Voluntária de camiseta laranja do evento atende em uma tenda",
+        caption: "Voluntária atendendo na tenda",
+      },
+      {
+        id: '2a-foto-12',
+        src: p12,
+        thumb: p12t,
+        width: 785,
+        height: 1400,
+        alt: "Bonecos de papelão ao lado de um banner, sob uma tenda no evento",
+        caption: "Espaço de atividades",
+      },
+      {
+        id: '2a-foto-13',
+        src: p13,
+        thumb: p13t,
+        width: 720,
+        height: 1280,
+        alt: "Mulher e homem sorriem durante conversa no evento",
+        caption: "Momento de descontração",
+      },
+      {
+        id: '2a-foto-14',
+        src: p14,
+        thumb: p14t,
+        width: 785,
+        height: 1400,
+        alt: "Artista caracterizado em apresentação no palco, ao lado de uma mulher com microfone",
+        caption: "Apresentação artística",
+      },
+      {
+        id: '2a-foto-15',
+        src: p15,
+        thumb: p15t,
+        width: 785,
+        height: 1400,
+        alt: "Expositor sentado em sua barraca, em meio à área gramada do parque",
+        caption: "Feirinha no parque",
+      },
+      {
+        id: '2a-foto-16',
+        src: p16,
+        thumb: p16t,
+        width: 785,
+        height: 1400,
+        alt: "Público caminhando pela praça durante a 2ª Caminhada",
+        caption: "Público no parque",
+      },
+      {
+        id: '2a-foto-17',
+        src: p17,
+        thumb: p17t,
+        width: 785,
+        height: 1400,
+        alt: "Três pessoas abraçadas, sorrindo para a foto à noite, durante o evento",
+        caption: "Abraço no fim da noite",
+      },
+      {
+        id: '2a-foto-18',
+        src: p18,
+        thumb: p18t,
+        width: 785,
+        height: 1400,
+        alt: "Participantes seguram cartazes durante o evento à noite",
+        caption: "Cartazes pela causa",
+      },
+      {
+        id: '2a-foto-19',
+        src: p19,
+        thumb: p19t,
+        width: 785,
+        height: 1400,
+        alt: "Três adultos posam juntos à noite, ao lado de uma estrutura branca do parque",
+        caption: "Encontro de amigos e apoiadores",
+      },
+      {
+        id: '2a-foto-20',
+        src: p20,
+        thumb: p20t,
+        width: 785,
+        height: 1400,
+        alt: "Mulher de camiseta colorida fala ao ar livre, com o parque ao fundo",
+        caption: "Mensagem de conscientização",
+      },
+    ],
+    videos: [],
+  },
   {
     id: '1a-caminhada',
     title: '1ª Caminhada pela Conscientização do Autismo em Campo Grande',

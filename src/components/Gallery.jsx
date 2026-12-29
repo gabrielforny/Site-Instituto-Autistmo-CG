@@ -5,6 +5,8 @@ import Reveal from './Reveal'
 import { EDITIONS, allVideos, visiblePhotos } from '../data/gallery'
 import { track } from '../analytics'
 
+const PREVIEW = 3
+
 function Lightbox({ items, index, onIndex, onClose }) {
   const open = index !== null
   const item = open ? items[index] : null
@@ -160,7 +162,7 @@ export default function Gallery() {
             <div key={e.id} className="gedition">
               <h3 className="gedition__title">{e.title}</h3>
               <ul className="gphotos">
-                {e.shown.map((p) => (
+                {e.shown.slice(0, PREVIEW).map((p) => (
                   <li key={p.id} className={p.width > p.height ? 'is-wide' : ''}>
                     <button type="button" onClick={() => open(p.id)}>
                       <img
@@ -176,6 +178,12 @@ export default function Gallery() {
                   </li>
                 ))}
               </ul>
+              {e.shown.length > PREVIEW && (
+                <button type="button" className="btn btn--outline gedition__more" onClick={() => open(e.shown[PREVIEW].id)}>
+                  Ver mais fotos ({e.shown.length - PREVIEW})
+                  <Icon name="arrow" size={18} />
+                </button>
+              )}
             </div>
           ))}
         </div>
