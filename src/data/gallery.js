@@ -2,6 +2,7 @@
 // Galeria. Organizada por evento/edição. Para adicionar conteúdo:
 //  • fotos: coloque o arquivo (e uma miniatura ~640px) em src/assets/gallery/<edição>/,
 //    importe abaixo e acrescente em `photos` da edição (ou crie uma edição nova);
+//  • vídeos do YouTube: { id, title, youtube: '<id do vídeo>', poster: <capa local> } (o player só carrega ao clicar);
 //  • vídeos: coloque o .mp4 (H.264, até ~720p) e o pôster em public/videos/ e acrescente em
 //    `videos` ({ id, title, src: '/videos/arquivo.mp4', poster: '/videos/poster.jpg', width, height }).
 // Use `hidden: true` para ocultar uma foto sem apagá-la do código. Fotos sem
@@ -60,6 +61,9 @@ import p19 from '../assets/gallery/2a-caminhada/foto-19.webp'
 import p19t from '../assets/gallery/2a-caminhada/foto-19-thumb.webp'
 import p20 from '../assets/gallery/2a-caminhada/foto-20.webp'
 import p20t from '../assets/gallery/2a-caminhada/foto-20-thumb.webp'
+import v1 from '../assets/gallery/2a-caminhada/video-parte-1.webp'
+import v2 from '../assets/gallery/2a-caminhada/video-parte-2.webp'
+import v3 from '../assets/gallery/2a-caminhada/video-parte-3.webp'
 
 export const EDITIONS = [
   {
@@ -247,7 +251,11 @@ export const EDITIONS = [
         caption: "Mensagem de conscientização",
       },
     ],
-    videos: [],
+    videos: [
+      { id: 'v2a-1', title: 'Parte 1: Chegada e voluntários', youtube: 's5vUQkPgKL8', poster: v1, width: 1920, height: 1080 },
+      { id: 'v2a-2', title: 'Parte 2: Programação no palco', youtube: 'P-LV4ip5kXs', poster: v2, width: 1920, height: 1080 },
+      { id: 'v2a-3', title: 'Parte 3: A noite e a caminhada', youtube: 'ztpYoDfjcyY', poster: v3, width: 1920, height: 1080 },
+    ],
   },
   {
     id: '1a-caminhada',

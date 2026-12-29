@@ -11,6 +11,7 @@
 // ---------------------------------------------------------------------------
 
 import maTeamLogo from '../assets/partners/ma-team-logo.jpg'
+import desenvolvaLogo from '../assets/partners/instituto-desenvolva-logo.webp'
 
 export const PARTNER_CATEGORIES = [
   {
@@ -52,6 +53,28 @@ export const PARTNERS = [
     whatsapp: '5521972730177',
     email: 'mateamoficial@gmail.com',
     instagram: 'https://www.instagram.com/escolamateam/',
+    maps: 'https://share.google/13GZzpKjDFTS8En7v',
+  },
+  {
+    id: 'instituto-desenvolva',
+    category: 'esportes',
+    name: 'Instituto Desenvolva — Corpo e mente em movimento',
+    shortName: 'Instituto Desenvolva',
+    initials: 'ID',
+    kind: 'Arte marcial inclusiva',
+    featured: true,
+    logo: desenvolvaLogo,
+    logoBg: '#fff',
+    photos: [],
+    summary: 'Arte marcial inclusiva para o desenvolvimento de crianças, adolescentes, jovens e adultos autistas.',
+    description:
+      'Projeto de arte marcial inclusiva voltado ao desenvolvimento de crianças, adolescentes, jovens e adultos autistas, parceiro do Instituto Autismo Campo Grande. Funciona no mesmo endereço da MA Team.',
+    services: [],
+    benefits: ['Arte marcial inclusiva', 'Para crianças, adolescentes, jovens e adultos autistas'],
+    address: { street: 'Rua Guerreiro de Farias, 352', district: 'Campo Grande', city: 'Rio de Janeiro', uf: 'RJ' },
+    phone: '',
+    whatsapp: '5521982265388',
+    instagram: 'https://www.instagram.com/instituto_desenvolva/',
     maps: 'https://share.google/13GZzpKjDFTS8En7v',
   },
 ]

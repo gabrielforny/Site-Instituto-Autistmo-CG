@@ -93,6 +93,7 @@ export default function Privacy() {
           <ul>
             <li>provedor de hospedagem do site;</li>
             <li>WhatsApp e Instagram (Meta) e Gmail (Google), quando você escolhe falar conosco por esses canais — cada um com sua própria política de privacidade;</li>
+            <li>YouTube (Google), para exibir os vídeos da galeria — o player só é carregado quando você clica para assistir, e usamos o modo de privacidade aprimorado (youtube-nocookie.com);</li>
             <li>Google (Google Forms e Planilhas, para receber os cadastros de voluntários, e Google Analytics, se você aceitar as estatísticas);</li>
             <li>estabelecimentos parceiros: ao abrir o WhatsApp, e-mail ou mapa de um parceiro, você passa a conversar diretamente com ele, e os dados que informar ficam sob a política dele — o Instituto não repassa seus dados aos parceiros.</li>
           </ul>

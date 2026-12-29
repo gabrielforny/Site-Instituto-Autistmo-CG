@@ -67,7 +67,15 @@ function VideoCard({ video }) {
   return (
     <figure className="vcard">
       <div className="vcard__media" style={{ aspectRatio: ratio }}>
-        {playing ? (
+        {playing && video.youtube ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0`}
+            title={video.title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : playing ? (
           <video src={video.src} poster={video.poster} controls autoPlay playsInline preload="metadata">
             {video.captions && <track kind="captions" src={video.captions} srcLang="pt-BR" label="Português" default />}
           </video>
@@ -163,7 +171,7 @@ export default function Gallery() {
               <h3 className="gedition__title">{e.title}</h3>
               <ul className="gphotos">
                 {e.shown.slice(0, PREVIEW).map((p) => (
-                  <li key={p.id} className={p.width > p.height ? 'is-wide' : ''}>
+                  <li key={p.id}>
                     <button type="button" onClick={() => open(p.id)}>
                       <img
                         src={p.thumb}

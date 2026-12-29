@@ -162,7 +162,8 @@ export function PartnerModal({ partner, onClose }) {
                       rel="noopener noreferrer"
                       onClick={() => track('partner_social_click', { ...params, network: 'instagram' })}
                     >
-                      Instagram<span className="sr-only"> (abre em nova aba)</span>
+                      @{p.instagram.replace(/\/+$/, '').split('/').pop()}
+                      <span className="sr-only"> (Instagram, abre em nova aba)</span>
                     </a>
                   </li>
                 )}
