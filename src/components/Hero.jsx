@@ -1,7 +1,8 @@
 import cartaz from '../assets/event/caminhada-2027.jpg'
 import cartaz800 from '../assets/event/caminhada-2027-800.jpg'
 import Icon from './Icons'
-import { EVENT } from '../config'
+import { EVENT, LINKS } from '../config'
+import { track } from '../analytics'
 
 // Dias inteiros até o evento (0 = hoje; negativo = já aconteceu).
 const daysUntil = (iso) => {
@@ -48,9 +49,16 @@ export default function Hero() {
           inclusiva, empática e acessível.
         </p>
         <div className="hero__cta hero__in" style={{ '--i': 4 }}>
-          <a className="btn btn--primary" href="/participe/voluntario/">
+          <a
+            className="btn btn--primary"
+            href={LINKS.volunteerForm}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track('volunteer_form_click', { origin: 'hero' })}
+          >
             Quero ser voluntário
             <Icon name="arrow" size={18} />
+            <span className="sr-only"> (abre o formulário em nova aba)</span>
           </a>
           <a className="btn btn--outline" href="#quem-somos">
             Conheça o Instituto

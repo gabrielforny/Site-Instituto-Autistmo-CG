@@ -19,7 +19,7 @@ export default function About() {
           <span className="about__arc" aria-hidden="true" />
           <img
             src={foto}
-            alt="Duas participantes sorrindo, com as camisetas oficiais da 1ª Caminhada pela Conscientização do Autismo"
+            alt="Integrante do Instituto concede entrevista em frente ao banner da 2ª Caminhada pela Conscientização do Autismo em Campo Grande"
             width="480"
             height="480"
             loading="lazy"

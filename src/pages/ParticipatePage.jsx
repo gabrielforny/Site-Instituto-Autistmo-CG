@@ -1,40 +1,54 @@
+import { useEffect } from 'react'
 import Shell, { BackLink } from './Shell'
 import Icon from '../components/Icons'
-import VolunteerForm from '../components/forms/VolunteerForm'
-import DonationPanel from '../components/forms/DonationPanel'
-import PartnerForm from '../components/forms/PartnerForm'
+import WhatsappForm from '../components/forms/WhatsappForm'
+import { FORMS } from '../components/forms/configs'
+import { track } from '../analytics'
 
+// Cada página: conteúdo + qual formulário (config em components/forms/configs.js).
+// O voluntariado não tem página aqui: abre o Google Forms oficial (LINKS.volunteerForm).
 const PAGES = {
-  voluntario: {
-    crumb: 'Seja um voluntário',
-    title: 'Seja um voluntário',
-    lead: 'Faça parte do nosso time de voluntários e nos ajude a fazer esse evento acontecer. Conte um pouco sobre você e como gostaria de ajudar; entraremos em contato.',
-    Form: VolunteerForm,
-  },
   doador: {
     crumb: 'Seja um doador',
     title: 'Seja um doador',
-    lead: 'Sua doação ajuda o Instituto a manter e ampliar as ações de conscientização, o acolhimento às famílias e a realização da Caminhada. Escolha a forma que preferir e fale direto com a nossa equipe.',
-    Form: DonationPanel,
+    lead: 'Sua doação ajuda o Instituto a manter e ampliar as ações de conscientização, o acolhimento às famílias e a realização da Caminhada. Conte como deseja contribuir e fale direto com a nossa equipe.',
+    form: FORMS.doacao,
+    note: 'Por segurança, o site não pede dados bancários nem de cartão. Os detalhes da doação são combinados pelo WhatsApp oficial do Instituto.',
   },
   parceiro: {
-    crumb: 'Seja um parceiro ou anunciante',
-    title: 'Seja um parceiro ou anunciante',
-    lead: 'Clínicas, espaços, empresas e profissionais podem apoiar o Instituto, patrocinar o evento ou divulgar o seu negócio aqui no site.',
-    Form: PartnerForm,
+    crumb: 'Seja um parceiro',
+    title: 'Seja um parceiro',
+    lead: 'Clínicas, espaços, empresas e profissionais podem apoiar o Instituto e apresentar o seu trabalho na nossa área de Parceiros.',
+    form: FORMS.parceria,
     extra: (
       <ul className="checklist way-panel__list">
-        <li><Icon name="check" size={18} />Parceiro: seu estabelecimento apresentado na área de Parceiros, com contato direto por WhatsApp.</li>
-        <li><Icon name="check" size={18} />Patrocínio: apoio à Caminhada e às ações do Instituto.</li>
-        <li><Icon name="check" size={18} />Anúncio: divulgação comercial do seu negócio no site.</li>
+        <li><Icon name="check" size={18} />Seu estabelecimento apresentado na área de Parceiros, com contato direto por WhatsApp.</li>
+        <li><Icon name="check" size={18} />Apoio à Caminhada e às ações do Instituto.</li>
       </ul>
     ),
+  },
+  anunciante: {
+    crumb: 'Anuncie no site',
+    title: 'Anuncie no site',
+    lead: 'Divulgue sua marca para famílias e apoiadores do Instituto e ajude a financiar as ações do movimento. Conte sobre o seu negócio e retornaremos pelo WhatsApp.',
+    form: FORMS.anuncio,
+  },
+  feirinha: {
+    crumb: 'Feirinha de Empreendedorismo',
+    title: 'Seja um expositor da nossa feirinha',
+    eyebrow: 'Feirinha · 10 de abril de 2027',
+    lead: 'Você é empreendedor ou artesão e quer divulgar seu trabalho? Participe da nossa Feirinha de Empreendedorismo e faça parte dessa iniciativa de inclusão e geração de oportunidades.',
+    form: FORMS.feirinha,
+    event: 'feirinha_page_view',
   },
 }
 
 export default function ParticipatePage({ kind }) {
   const page = PAGES[kind]
-  const { Form } = page
+  useEffect(() => {
+    if (page.event) track(page.event)
+  }, [page.event])
+
   return (
     <Shell>
       <section className="container fpage">
@@ -48,14 +62,15 @@ export default function ParticipatePage({ kind }) {
         </nav>
 
         <header className="fpage__head">
-          <p className="eyebrow">Faça parte desse movimento</p>
+          <p className="eyebrow">{page.eyebrow || 'Faça parte desse movimento'}</p>
           <h1 className="fpage__title">{page.title}</h1>
           <p className="fpage__lead">{page.lead}</p>
         </header>
 
         <div className="way-panel fpage__card">
           {page.extra}
-          <Form />
+          <WhatsappForm config={page.form} initial={page.form.interest ? { interesse: page.form.interest } : {}} />
+          {page.note && <p className="form__small">{page.note}</p>}
         </div>
       </section>
     </Shell>

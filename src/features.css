@@ -739,10 +739,15 @@
 .way__cta svg {
   transition: transform 0.25s var(--ease);
 }
-@media (min-width: 900px) {
+@media (min-width: 640px) {
   .ways {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+  }
+}
+@media (min-width: 1100px) {
+  .ways {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -787,7 +792,7 @@
   .form__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .field:has(textarea) {
+  .form__grid > .form__wide {
     grid-column: 1 / -1;
   }
 }
@@ -1264,5 +1269,76 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 2rem;
+  }
+}
+
+
+/* ---------- Feirinha de Empreendedorismo (home) ---------- */
+.feira {
+  background: var(--cream);
+}
+.feira__grid {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+.feira__art {
+  display: block;
+  width: min(100%, 440px);
+  margin-inline: auto;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.feira__art:hover {
+  transform: translateY(-3px);
+}
+.feira__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.feira__body {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.feira__body .h2 {
+  margin: 0;
+}
+.feira__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--r-pill, 999px);
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+}
+.feira__text {
+  max-width: 52ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+@media (min-width: 900px) {
+  .feira__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+  .feira__art {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 899px) {
+  .feira__body {
+    justify-items: center;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feira__art:hover {
+    transform: none;
   }
 }

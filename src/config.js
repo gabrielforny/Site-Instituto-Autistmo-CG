@@ -44,20 +44,14 @@ const env = import.meta.env
 // Google Analytics 4 (ex.: G-XXXXXXXXXX). Só é carregado com consentimento.
 export const GA_MEASUREMENT_ID = (env.VITE_GA_MEASUREMENT_ID || '').trim()
 
-// Google Forms do voluntariado. `id` é o trecho entre /d/e/ e /viewform na URL pública do
-// formulário; `entries` mapeia cada campo ao seu "entry.NNNNNNN" (obtidos em "Preencher
-// previamente" > inspecionar). Com o Forms ligado a uma planilha, as respostas centralizam
-// no Google Sheets e o Forms pode notificar o e-mail do Instituto.
-export const VOLUNTEER_FORM = {
-  id: (env.VITE_VOLUNTEER_FORM_ID || '').trim(),
-  entries: {
-    nome: env.VITE_VOLUNTEER_ENTRY_NOME || '',
-    whatsapp: env.VITE_VOLUNTEER_ENTRY_WHATSAPP || '',
-    email: env.VITE_VOLUNTEER_ENTRY_EMAIL || '',
-    atuacao: env.VITE_VOLUNTEER_ENTRY_ATUACAO || '',
-    disponibilidade: env.VITE_VOLUNTEER_ENTRY_DISPONIBILIDADE || '',
-    contribuicao: env.VITE_VOLUNTEER_ENTRY_CONTRIBUICAO || '',
-  },
+// Links externos oficiais. Formulários extensos ficam no Google Forms da cliente e abrem em nova
+// aba (não são reproduzidos no site). Para trocar o link, altere apenas aqui.
+export const LINKS = {
+  volunteerForm: 'https://docs.google.com/forms/d/17aLrZagaWqR8G3YDYNp_uKRwon2SLLepnTTeREk55FI/viewform',
 }
-export const volunteerFormReady = () =>
-  !!VOLUNTEER_FORM.id && Object.values(VOLUNTEER_FORM.entries).every(Boolean)
+
+// Feirinha de Empreendedorismo (acontece durante a Caminhada).
+export const FEIRINHA = {
+  name: 'Feirinha de Empreendedorismo',
+  href: '/participe/feirinha/',
+}

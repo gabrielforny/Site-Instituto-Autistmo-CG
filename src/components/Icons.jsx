@@ -117,6 +117,12 @@ const paths = {
       <path d="M3.5 10h17M8 3v4M16 3v4" />
     </>
   ),
+  megaphone: (
+    <>
+      <path d="M3 10v4a1 1 0 0 0 1 1h3l8 4V5L7 9H4a1 1 0 0 0-1 1Z" />
+      <path d="M19 9.5a4 4 0 0 1 0 5M7 15l1.2 4.2a1 1 0 0 0 1 .8h1" />
+    </>
+  ),
   chevron: <path d="M6 9l6 6 6-6" />,
   external: <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />,
   handshake: (

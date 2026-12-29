@@ -43,11 +43,12 @@ export default function Privacy() {
               aviso de cookies, para não perguntar novamente a cada visita.
             </li>
             <li>
-              <strong>Dados que você nos envia:</strong> no formulário de voluntariado, nome completo, WhatsApp,
-              e-mail, área de atuação ou profissão, disponibilidade e a descrição de como deseja contribuir. No
-              formulário de parcerias e anúncios, nome, empresa ou instituição, WhatsApp, e-mail, tipo de
-              interesse e mensagem — esses dados vão montar uma mensagem de WhatsApp que só é enviada quando
-              você toca em enviar. Também recebemos o que você compartilhar por WhatsApp, e-mail ou Instagram.
+              <strong>Dados que você nos envia:</strong> nos formulários de doação, parceria, anúncio e da
+              Feirinha de Empreendedorismo, nome completo, WhatsApp, empresa ou instituição (quando
+              aplicável), tipo de interesse e uma breve descrição — esses dados montam uma mensagem de
+              WhatsApp que só é enviada quando você toca em enviar. O cadastro de voluntários é feito em um
+              formulário do Google (Google Forms) mantido pelo Instituto, que abre em outra aba e tem o seu
+              próprio aviso. Também recebemos o que você compartilhar por WhatsApp, e-mail ou Instagram.
             </li>
             <li>
               <strong>Estatísticas de uso (opcional):</strong> se você aceitar, medimos de forma agregada o uso
@@ -92,7 +93,7 @@ export default function Privacy() {
           <ul>
             <li>provedor de hospedagem do site;</li>
             <li>WhatsApp e Instagram (Meta) e Gmail (Google), quando você escolhe falar conosco por esses canais — cada um com sua própria política de privacidade;</li>
-            <li>Google (Google Forms e Planilhas, para receber inscrições de voluntários, e Google Analytics, se você aceitar as estatísticas);</li>
+            <li>Google (Google Forms e Planilhas, para receber os cadastros de voluntários, e Google Analytics, se você aceitar as estatísticas);</li>
             <li>estabelecimentos parceiros: ao abrir o WhatsApp, e-mail ou mapa de um parceiro, você passa a conversar diretamente com ele, e os dados que informar ficam sob a política dele — o Instituto não repassa seus dados aos parceiros.</li>
           </ul>
           <p>

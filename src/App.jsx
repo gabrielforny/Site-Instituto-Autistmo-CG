@@ -8,6 +8,7 @@ import Values from './components/Values'
 import Partners from './components/Partners'
 import Gallery from './components/Gallery'
 import News from './components/News'
+import Feirinha from './components/Feirinha'
 import Join from './components/Join'
 import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
@@ -29,6 +30,7 @@ export default function App() {
         <Partners />
         <Gallery />
         <News />
+        <Feirinha />
         <Join />
       </main>
       <Footer />
