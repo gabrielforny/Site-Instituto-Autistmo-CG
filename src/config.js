@@ -25,7 +25,7 @@ export const NAV = [
   { href: '/#nossa-historia', label: 'História' },
   { href: '/#missao', label: 'Missão e valores' },
   { href: '/parceiros/', label: 'Parceiros' },
-  { href: '/#galeria', label: 'Galeria' },
+  { href: '/galeria/', label: 'Galeria' },
   { href: '/#noticias', label: 'Notícias' },
   { href: '/#contato', label: 'Contato' },
 ]

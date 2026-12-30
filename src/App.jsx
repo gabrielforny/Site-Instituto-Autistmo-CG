@@ -12,6 +12,7 @@ import Feirinha from './components/Feirinha'
 import Join from './components/Join'
 import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
+import FloatingWhatsapp from './components/FloatingWhatsapp'
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
       </main>
       <Footer />
       <CookieBanner />
+      <FloatingWhatsapp />
     </>
   )
 }

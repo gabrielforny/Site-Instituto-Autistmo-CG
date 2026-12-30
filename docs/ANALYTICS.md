@@ -26,7 +26,11 @@ O código está pronto. O ID de métricas do GA4 vai na variável `VITE_GA_MEASU
 | `feirinha_page_view` | abre a página de inscrição da Feirinha | — |
 | `participate_option_select` | escolhe voluntário/doador/parceiro/anunciante | `option` |
 | `news_open` | abre uma notícia | `news_id`, `news_type` |
-| `gallery_photo_open` | amplia uma foto | `photo_id`, `edition_id` |
+| `gallery_photo_open` | amplia uma foto | `photo_id`, `event_id`, `origin` (`home` \| `gallery`) |
+| `gallery_page_cta_click` | clica em “Veja toda a nossa galeria” | `origin` |
+| `gallery_album_open` | abre um álbum da galeria | `event_id`, `origin` (`gallery` \| `direct`) |
+| `news_gallery_click` | clica em “Veja mais fotos…” na notícia | `news_id`, `event_id` |
+| `whatsapp_float_click` | clica no botão flutuante de WhatsApp | `origin` (caminho da página) |
 | `gallery_video_play` | toca um vídeo | `video_id` |
 
 Visitantes, páginas vistas, origem, dispositivos e páginas mais acessadas já vêm prontos no GA4.

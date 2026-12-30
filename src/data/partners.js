@@ -11,6 +11,7 @@
 // ---------------------------------------------------------------------------
 
 import maTeamLogo from '../assets/partners/ma-team-logo.jpg'
+import benacLogo from '../assets/partners/benac-kids-logo.webp'
 import desenvolvaLogo from '../assets/partners/instituto-desenvolva-logo.webp'
 
 export const PARTNER_CATEGORIES = [
@@ -76,6 +77,41 @@ export const PARTNERS = [
     whatsapp: '5521982265388',
     instagram: 'https://www.instagram.com/instituto_desenvolva/',
     maps: 'https://share.google/13GZzpKjDFTS8En7v',
+  },
+  {
+    id: 'benac-kids',
+    category: 'clinicas',
+    name: 'BENAC KIDS — Espaço Multidisciplinar',
+    shortName: 'Benac Kids',
+    initials: 'BK',
+    kind: 'Clínica multidisciplinar',
+    featured: true,
+    logo: benacLogo, // logo oficial enviada pela cliente
+    logoBg: '#fff',
+    photos: [],
+    summary: 'Clínica multidisciplinar dedicada ao cuidado infantojuvenil, com equipe de várias especialidades.',
+    description:
+      'Clínica multidisciplinar dedicada ao cuidado infantojuvenil. A missão da Benac Kids é semear, acolher e desenvolver vidas, oferecendo às crianças e às suas famílias um ambiente acolhedor e seguro.',
+    services: [
+      'Psicologia',
+      'Fonoaudiologia',
+      'Nutrição',
+      'Terapia ocupacional',
+      'Fisioterapia',
+      'Musicoterapia',
+      'Psicopedagogia',
+      'Psicomotricidade',
+      'Orientação parental',
+    ],
+    benefits: ['Atendimento infantojuvenil', 'Orientação e acolhimento da família'],
+    address: { street: 'Rua Ituaçu, 100', district: 'Campo Grande', city: 'Rio de Janeiro', uf: 'RJ' },
+    hours: 'Segunda a sexta-feira, das 8h às 20h',
+    phone: '',
+    whatsapp: '5521991214239',
+    email: 'recepcao@benackids.com',
+    website: 'https://benackids.com.br/',
+    instagram: 'https://www.instagram.com/benac.kids/',
+    // maps: o link do Google Meu Negócio redireciona ao site; o mapa usa uma busca pelo endereço.
   },
 ]
 

@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         privacidade: resolve(import.meta.dirname, 'privacidade.html'),
         parceiros: resolve(import.meta.dirname, 'parceiros/index.html'),
+        galeria: resolve(import.meta.dirname, 'galeria/index.html'),
         doador: resolve(import.meta.dirname, 'participe/doador/index.html'),
         anunciante: resolve(import.meta.dirname, 'participe/anunciante/index.html'),
         feirinha: resolve(import.meta.dirname, 'participe/feirinha/index.html'),

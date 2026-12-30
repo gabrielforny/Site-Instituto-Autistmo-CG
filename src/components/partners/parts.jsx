@@ -145,6 +145,12 @@ export function PartnerModal({ partner, onClose }) {
                     </a>
                   </li>
                 )}
+                {p.hours && (
+                  <li>
+                    <Icon name="calendar" size={20} />
+                    <span>{p.hours}</span>
+                  </li>
+                )}
                 {p.email && (
                   <li>
                     <Icon name="mail" size={20} />

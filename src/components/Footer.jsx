@@ -48,6 +48,12 @@ export default function Footer() {
 
       <div className="container footer__legal">
         <small>© {new Date().getFullYear()} Instituto Autismo Campo Grande. Todos os direitos reservados.</small>
+        <small className="footer__credit">
+          Desenvolvido por{' '}
+          <a href="https://hg2tecnologia.com.br/" target="_blank" rel="noopener noreferrer">
+            HG2 Tecnologia<span className="sr-only"> (abre em nova aba)</span>
+          </a>
+        </small>
         <span className="footer__links">
           <a href="/privacidade.html">Política de Privacidade</a>
           <button type="button" onClick={openCookiePrefs}>

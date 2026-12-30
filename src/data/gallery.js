@@ -1,13 +1,12 @@
 // ---------------------------------------------------------------------------
-// Galeria. Organizada por evento/edição. Para adicionar conteúdo:
-//  • fotos: coloque o arquivo (e uma miniatura ~640px) em src/assets/gallery/<edição>/,
-//    importe abaixo e acrescente em `photos` da edição (ou crie uma edição nova);
-//  • vídeos do YouTube: { id, title, youtube: '<id do vídeo>', poster: <capa local> } (o player só carrega ao clicar);
-//  • vídeos: coloque o .mp4 (H.264, até ~720p) e o pôster em public/videos/ e acrescente em
-//    `videos` ({ id, title, src: '/videos/arquivo.mp4', poster: '/videos/poster.jpg', width, height }).
-// Use `hidden: true` para ocultar uma foto sem apagá-la do código. Fotos sem
-// autorização de uso de imagem NÃO devem ser incluídas no projeto (tudo que está em src/assets
-// vai para o site publicado).
+// Galeria organizada por evento (álbum). Para incluir um novo álbum, acrescente um objeto em EVENTS:
+//  • id: identificador usado na URL (/galeria/?evento=<id>) — não altere depois de publicado;
+//  • title, date (AAAA-MM-DD, opcional — sem data o álbum vai para o fim), place (opcional),
+//    credits (opcional), cover (id de uma foto; padrão: a primeira);
+//  • photos: { id, src, thumb (~640px), width, height, alt } — arquivos em src/assets/gallery/<evento>/;
+//  • videos: { id, title, youtube: '<id do vídeo>', poster: <capa local> } (o player só carrega ao clicar).
+// Use `hidden: true` para ocultar uma foto. Fotos sem autorização de uso de imagem (principalmente de
+// crianças) NÃO devem ser incluídas: tudo que está em src/assets vai para o site publicado.
 // ---------------------------------------------------------------------------
 
 import g1 from '../assets/gallery/1a-caminhada/galeria-1.jpg'
@@ -65,10 +64,149 @@ import v1 from '../assets/gallery/2a-caminhada/video-parte-1.webp'
 import v2 from '../assets/gallery/2a-caminhada/video-parte-2.webp'
 import v3 from '../assets/gallery/2a-caminhada/video-parte-3.webp'
 
-export const EDITIONS = [
+import c1 from '../assets/gallery/1o-congresso/foto-01.webp'
+import c1t from '../assets/gallery/1o-congresso/foto-01-thumb.webp'
+import c2 from '../assets/gallery/1o-congresso/foto-02.webp'
+import c2t from '../assets/gallery/1o-congresso/foto-02-thumb.webp'
+import c3 from '../assets/gallery/1o-congresso/foto-03.webp'
+import c3t from '../assets/gallery/1o-congresso/foto-03-thumb.webp'
+import c4 from '../assets/gallery/1o-congresso/foto-04.webp'
+import c4t from '../assets/gallery/1o-congresso/foto-04-thumb.webp'
+import c5 from '../assets/gallery/1o-congresso/foto-05.webp'
+import c5t from '../assets/gallery/1o-congresso/foto-05-thumb.webp'
+import c6 from '../assets/gallery/1o-congresso/foto-06.webp'
+import c6t from '../assets/gallery/1o-congresso/foto-06-thumb.webp'
+import c7 from '../assets/gallery/1o-congresso/foto-07.webp'
+import c7t from '../assets/gallery/1o-congresso/foto-07-thumb.webp'
+import c8 from '../assets/gallery/1o-congresso/foto-08.webp'
+import c8t from '../assets/gallery/1o-congresso/foto-08-thumb.webp'
+import c9 from '../assets/gallery/1o-congresso/foto-09.webp'
+import c9t from '../assets/gallery/1o-congresso/foto-09-thumb.webp'
+import c10 from '../assets/gallery/1o-congresso/foto-10.webp'
+import c10t from '../assets/gallery/1o-congresso/foto-10-thumb.webp'
+import c11 from '../assets/gallery/1o-congresso/foto-11.webp'
+import c11t from '../assets/gallery/1o-congresso/foto-11-thumb.webp'
+import c12 from '../assets/gallery/1o-congresso/foto-12.webp'
+import c12t from '../assets/gallery/1o-congresso/foto-12-thumb.webp'
+import c13 from '../assets/gallery/1o-congresso/foto-13.webp'
+import c13t from '../assets/gallery/1o-congresso/foto-13-thumb.webp'
+import c14 from '../assets/gallery/1o-congresso/foto-14.webp'
+import c14t from '../assets/gallery/1o-congresso/foto-14-thumb.webp'
+import c15 from '../assets/gallery/1o-congresso/foto-15.webp'
+import c15t from '../assets/gallery/1o-congresso/foto-15-thumb.webp'
+import c16 from '../assets/gallery/1o-congresso/foto-16.webp'
+import c16t from '../assets/gallery/1o-congresso/foto-16-thumb.webp'
+import c17 from '../assets/gallery/1o-congresso/foto-17.webp'
+import c17t from '../assets/gallery/1o-congresso/foto-17-thumb.webp'
+import c18 from '../assets/gallery/1o-congresso/foto-18.webp'
+import c18t from '../assets/gallery/1o-congresso/foto-18-thumb.webp'
+import c19 from '../assets/gallery/1o-congresso/foto-19.webp'
+import c19t from '../assets/gallery/1o-congresso/foto-19-thumb.webp'
+import c20 from '../assets/gallery/1o-congresso/foto-20.webp'
+import c20t from '../assets/gallery/1o-congresso/foto-20-thumb.webp'
+import c21 from '../assets/gallery/1o-congresso/foto-21.webp'
+import c21t from '../assets/gallery/1o-congresso/foto-21-thumb.webp'
+import c22 from '../assets/gallery/1o-congresso/foto-22.webp'
+import c22t from '../assets/gallery/1o-congresso/foto-22-thumb.webp'
+import c23 from '../assets/gallery/1o-congresso/foto-23.webp'
+import c23t from '../assets/gallery/1o-congresso/foto-23-thumb.webp'
+import c24 from '../assets/gallery/1o-congresso/foto-24.webp'
+import c24t from '../assets/gallery/1o-congresso/foto-24-thumb.webp'
+import c25 from '../assets/gallery/1o-congresso/foto-25.webp'
+import c25t from '../assets/gallery/1o-congresso/foto-25-thumb.webp'
+import c26 from '../assets/gallery/1o-congresso/foto-26.webp'
+import c26t from '../assets/gallery/1o-congresso/foto-26-thumb.webp'
+import c27 from '../assets/gallery/1o-congresso/foto-27.webp'
+import c27t from '../assets/gallery/1o-congresso/foto-27-thumb.webp'
+import c28 from '../assets/gallery/1o-congresso/foto-28.webp'
+import c28t from '../assets/gallery/1o-congresso/foto-28-thumb.webp'
+import c29 from '../assets/gallery/1o-congresso/foto-29.webp'
+import c29t from '../assets/gallery/1o-congresso/foto-29-thumb.webp'
+import c30 from '../assets/gallery/1o-congresso/foto-30.webp'
+import c30t from '../assets/gallery/1o-congresso/foto-30-thumb.webp'
+import c31 from '../assets/gallery/1o-congresso/foto-31.webp'
+import c31t from '../assets/gallery/1o-congresso/foto-31-thumb.webp'
+import c32 from '../assets/gallery/1o-congresso/foto-32.webp'
+import c32t from '../assets/gallery/1o-congresso/foto-32-thumb.webp'
+import c33 from '../assets/gallery/1o-congresso/foto-33.webp'
+import c33t from '../assets/gallery/1o-congresso/foto-33-thumb.webp'
+import c34 from '../assets/gallery/1o-congresso/foto-34.webp'
+import c34t from '../assets/gallery/1o-congresso/foto-34-thumb.webp'
+import c35 from '../assets/gallery/1o-congresso/foto-35.webp'
+import c35t from '../assets/gallery/1o-congresso/foto-35-thumb.webp'
+import c36 from '../assets/gallery/1o-congresso/foto-36.webp'
+import c36t from '../assets/gallery/1o-congresso/foto-36-thumb.webp'
+import c37 from '../assets/gallery/1o-congresso/foto-37.webp'
+import c37t from '../assets/gallery/1o-congresso/foto-37-thumb.webp'
+import c38 from '../assets/gallery/1o-congresso/foto-38.webp'
+import c38t from '../assets/gallery/1o-congresso/foto-38-thumb.webp'
+import c39 from '../assets/gallery/1o-congresso/foto-39.webp'
+import c39t from '../assets/gallery/1o-congresso/foto-39-thumb.webp'
+import c40 from '../assets/gallery/1o-congresso/foto-40.webp'
+import c40t from '../assets/gallery/1o-congresso/foto-40-thumb.webp'
+import c41 from '../assets/gallery/1o-congresso/foto-41.webp'
+import c41t from '../assets/gallery/1o-congresso/foto-41-thumb.webp'
+import c42 from '../assets/gallery/1o-congresso/foto-42.webp'
+import c42t from '../assets/gallery/1o-congresso/foto-42-thumb.webp'
+
+export const EVENTS = [
+  {
+    id: '1o-congresso-orientacao-parental',
+    title: '1º Congresso de Orientação Parental',
+    date: '2026-09-12',
+    place: 'Auditório da FEUC',
+    credits: 'Fotos: Íris Stefany e Samira Costa',
+    cover: 'cg-foto-05',
+    photos: [
+      { id: 'cg-foto-01', src: c1, thumb: c1t, width: 1066, height: 1600, alt: "Banner do 1º Congresso de Orientação Parental, 12 de setembro de 2026, com a logo do Instituto Autismo Campo Grande e dos apoiadores" },
+      { id: 'cg-foto-02', src: c2, thumb: c2t, width: 1600, height: 1066, alt: "Três pessoas posam diante do banner do 1º Congresso de Orientação Parental" },
+      { id: 'cg-foto-03', src: c3, thumb: c3t, width: 1066, height: 1600, alt: "Mulher de vestido vermelho em frente ao banner do congresso, na entrada do evento" },
+      { id: 'cg-foto-04', src: c4, thumb: c4t, width: 1066, height: 1600, alt: "Mulher de vestido vermelho e homem de preto no palco, em frente ao telão do congresso" },
+      { id: 'cg-foto-05', src: c5, thumb: c5t, width: 1600, height: 1066, alt: "Mulher de vestido vermelho fala ao microfone no palco do congresso" },
+      { id: 'cg-foto-06', src: c6, thumb: c6t, width: 1600, height: 1066, alt: "Homem e mulher conversam diante do banner do congresso" },
+      { id: 'cg-foto-07', src: c7, thumb: c7t, width: 1066, height: 1600, alt: "Quatro pessoas no palco segurando arranjos de flores" },
+      { id: 'cg-foto-08', src: c8, thumb: c8t, width: 1066, height: 1600, alt: "Três pessoas posam no palco com um livro sobre autismo, em frente ao telão do sorteio" },
+      { id: 'cg-foto-09', src: c9, thumb: c9t, width: 1066, height: 1600, alt: "Três pessoas no palco durante o sorteio de livros" },
+      { id: 'cg-foto-10', src: c10, thumb: c10t, width: 1066, height: 1600, alt: "Mulher e músico com violão no palco, segurando um objeto do sorteio" },
+      { id: 'cg-foto-11', src: c11, thumb: c11t, width: 1066, height: 1600, alt: "Músico toca violão no palco do auditório" },
+      { id: 'cg-foto-12', src: c12, thumb: c12t, width: 1066, height: 1600, alt: "Palestrante de blazer preto fala ao microfone no palco" },
+      { id: 'cg-foto-13', src: c13, thumb: c13t, width: 1066, height: 1600, alt: "Palestrante de camisa preta e calça branca fala ao microfone" },
+      { id: 'cg-foto-14', src: c14, thumb: c14t, width: 1066, height: 1600, alt: "Palestrante de blazer xadrez sorri enquanto fala ao microfone" },
+      { id: 'cg-foto-15', src: c15, thumb: c15t, width: 1066, height: 1600, alt: "Palestrante fala ao microfone diante do telão com slides" },
+      { id: 'cg-foto-16', src: c16, thumb: c16t, width: 1066, height: 1600, alt: "Palestrante de camisa social gesticula durante sua apresentação" },
+      { id: 'cg-foto-17', src: c17, thumb: c17t, width: 1066, height: 1600, alt: "Mulher de blazer branco apresenta o evento no palco" },
+      { id: 'cg-foto-18', src: c18, thumb: c18t, width: 1066, height: 1600, alt: "Duas mulheres no palco durante a programação do congresso" },
+      { id: 'cg-foto-19', src: c19, thumb: c19t, width: 1066, height: 1600, alt: "Palestrante de pé no palco, ao lado de uma mesa decorada em laranja" },
+      { id: 'cg-foto-20', src: c20, thumb: c20t, width: 1600, height: 1066, alt: "Professor palestra sobre autismo e exercício físico, com o slide projetado ao fundo" },
+      { id: 'cg-foto-21', src: c21, thumb: c21t, width: 1600, height: 1066, alt: "Palestrante em apresentação no auditório, com o slide do congresso ao fundo" },
+      { id: 'cg-foto-22', src: c22, thumb: c22t, width: 1600, height: 1066, alt: "Palestrante apresenta slides no auditório, diante do público" },
+      { id: 'cg-foto-23', src: c23, thumb: c23t, width: 1600, height: 1066, alt: "Palestrante apresenta no telão um slide com um girassol" },
+      { id: 'cg-foto-24', src: c24, thumb: c24t, width: 1066, height: 1600, alt: "Público atento na plateia do auditório" },
+      { id: 'cg-foto-25', src: c25, thumb: c25t, width: 1600, height: 1066, alt: "Plateia do auditório durante uma das palestras" },
+      { id: 'cg-foto-26', src: c26, thumb: c26t, width: 1066, height: 1600, alt: "Duas pessoas assistem a uma palestra na plateia" },
+      { id: 'cg-foto-27', src: c27, thumb: c27t, width: 1600, height: 1066, alt: "Voluntária entrevista um convidado diante do banner do congresso" },
+      { id: 'cg-foto-28', src: c28, thumb: c28t, width: 1600, height: 1066, alt: "Equipe de recepção sentada em mesas de credenciamento ao ar livre" },
+      { id: 'cg-foto-29', src: c29, thumb: c29t, width: 1066, height: 1600, alt: "Voluntárias com camisetas do evento na entrada do congresso" },
+      { id: 'cg-foto-30', src: c30, thumb: c30t, width: 1280, height: 1600, alt: "Duas mulheres posam com um livro e uma mochila laranja do evento" },
+      { id: 'cg-foto-31', src: c31, thumb: c31t, width: 1280, height: 1600, alt: "Homem e mulher posam com um livro e uma mochila laranja do evento" },
+      { id: 'cg-foto-32', src: c32, thumb: c32t, width: 1066, height: 1600, alt: "Homem e mulher posam com um livro do evento" },
+      { id: 'cg-foto-33', src: c33, thumb: c33t, width: 1066, height: 1600, alt: "Duas mulheres posam com um livro do evento" },
+      { id: 'cg-foto-34', src: c34, thumb: c34t, width: 1600, height: 1066, alt: "Duas mulheres riem juntas durante o congresso" },
+      { id: 'cg-foto-35', src: c35, thumb: c35t, width: 1200, height: 1600, alt: "Duas pessoas posam em frente ao telão com o convite para o Instagram do Instituto" },
+      { id: 'cg-foto-36', src: c36, thumb: c36t, width: 1125, height: 1379, alt: "Duas mulheres se abraçam diante do banner do congresso" },
+      { id: 'cg-foto-37', src: c37, thumb: c37t, width: 1125, height: 1292, alt: "Duas mulheres posam em frente ao banner do congresso" },
+      { id: 'cg-foto-38', src: c38, thumb: c38t, width: 900, height: 1600, alt: "Cinco pessoas posam juntas em frente ao banner do congresso" },
+      { id: 'cg-foto-39', src: c39, thumb: c39t, width: 1600, height: 1066, alt: "Mesa de café da manhã com bolos e frutas para os participantes" },
+      { id: 'cg-foto-40', src: c40, thumb: c40t, width: 1600, height: 1066, alt: "Livros do Instituto Autismo Campo Grande sobre uma mesa laranja" },
+      { id: 'cg-foto-41', src: c41, thumb: c41t, width: 1066, height: 1600, alt: "Troféus em formato de peças de quebra-cabeça do 1º Congresso de Orientação Parental" },
+      { id: 'cg-foto-42', src: c42, thumb: c42t, width: 1600, height: 1066, alt: "Folhetos “Por um mundo com mais amor” sobre a mesa" },
+    ],
+    videos: [],
+  },
   {
     id: '2a-caminhada',
-    title: '2ª Caminhada pela Conscientização do Autismo em Campo Grande',
+    title: '2ª Caminhada pela Conscientização do Autismo',
+    date: '2026-04-11', // data dos arquivos originais; confirmar com a cliente
     photos: [
       {
         id: '2a-foto-01',
@@ -259,7 +397,7 @@ export const EDITIONS = [
   },
   {
     id: '1a-caminhada',
-    title: '1ª Caminhada pela Conscientização do Autismo em Campo Grande',
+    title: '1ª Caminhada pela Conscientização do Autismo',
     photos: [
       {
         id: 'galeria-1',
@@ -311,5 +449,12 @@ export const EDITIONS = [
   },
 ]
 
-export const visiblePhotos = (edition) => edition.photos.filter((p) => !p.hidden)
-export const allVideos = () => EDITIONS.flatMap((e) => e.videos.map((v) => ({ ...v, edition: e.title })))
+export const EVENTS_SORTED = [...EVENTS].sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+export const getEvent = (id) => EVENTS.find((e) => e.id === id)
+export const visiblePhotos = (event) => event.photos.filter((p) => !p.hidden)
+export const coverOf = (event) => {
+  const list = visiblePhotos(event)
+  return list.find((p) => p.id === event.cover) || list[0]
+}
+export const allVideos = () => EVENTS_SORTED.flatMap((e) => e.videos.map((v) => ({ ...v, event: e.title })))
+export const albumUrl = (id) => `/galeria/?evento=${id}`

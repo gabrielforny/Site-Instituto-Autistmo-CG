@@ -3,6 +3,7 @@ import Icon from './Icons'
 import Modal from './Modal'
 import Reveal from './Reveal'
 import { formatDateBR, newsSorted } from '../data/news'
+import { albumUrl } from '../data/gallery'
 import { track } from '../analytics'
 
 function Article({ item, onClose }) {
@@ -10,7 +11,13 @@ function Article({ item, onClose }) {
     <Modal open={!!item} onClose={onClose} labelledBy="news-title" className="modal--news">
       {item && (
         <article className="nmodal">
-          <img className="nmodal__img" src={item.image} alt={item.imageAlt} decoding="async" />
+          <img
+            className={`nmodal__img${item.imageFit === 'contain' ? ' is-contain' : ''}`}
+            style={item.imageBg ? { backgroundColor: item.imageBg } : undefined}
+            src={item.image}
+            alt={item.imageAlt}
+            decoding="async"
+          />
           <div className="nmodal__body">
             <p className="ntag">
               {item.type} · <time dateTime={item.date}>{formatDateBR(item.date)}</time>
@@ -21,6 +28,21 @@ function Article({ item, onClose }) {
             {item.body.map((par, i) => (
               <p key={i}>{par}</p>
             ))}
+            {item.gallery && (
+              <p>
+                <a
+                  className="btn btn--primary"
+                  href={albumUrl(item.gallery.event)}
+                  onClick={() => {
+                    onClose()
+                    track('news_gallery_click', { news_id: item.id, event_id: item.gallery.event })
+                  }}
+                >
+                  <Icon name="photo" size={20} />
+                  {item.gallery.label}
+                </a>
+              </p>
+            )}
           </div>
         </article>
       )}
@@ -63,8 +85,23 @@ export default function News() {
           {list.map((n, i) => (
             <Reveal as="li" key={n.id} delay={i * 80}>
               <article className="ncard">
-                <button type="button" className="ncard__img" onClick={() => open(n)} tabIndex={-1} aria-hidden="true">
-                  <img src={n.thumb} alt="" width="900" height="600" loading="lazy" decoding="async" />
+                <button
+                  type="button"
+                  className="ncard__img"
+                  style={n.imageBg ? { backgroundColor: n.imageBg } : undefined}
+                  onClick={() => open(n)}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
+                  <img
+                    className={n.imageFit === 'contain' ? 'is-contain' : undefined}
+                    src={n.thumb}
+                    alt=""
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
                 <div className="ncard__body">
                   <p className="ntag">

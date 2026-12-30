@@ -1,6 +1,7 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import CookieBanner from '../components/CookieBanner'
+import FloatingWhatsapp from '../components/FloatingWhatsapp'
 
 // Moldura das páginas internas: cabeçalho, conteúdo, rodapé e aviso de privacidade.
 export default function Shell({ children }) {
@@ -15,6 +16,7 @@ export default function Shell({ children }) {
       </main>
       <Footer />
       <CookieBanner />
+      <FloatingWhatsapp />
     </>
   )
 }
