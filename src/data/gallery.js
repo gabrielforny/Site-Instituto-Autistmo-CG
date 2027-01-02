@@ -63,6 +63,12 @@ import p20t from '../assets/gallery/2a-caminhada/foto-20-thumb.webp'
 import v1 from '../assets/gallery/2a-caminhada/video-parte-1.webp'
 import v2 from '../assets/gallery/2a-caminhada/video-parte-2.webp'
 import v3 from '../assets/gallery/2a-caminhada/video-parte-3.webp'
+import vc1 from '../assets/gallery/2a-caminhada/video-acolhimento.webp'
+import vc2 from '../assets/gallery/2a-caminhada/video-melhores-momentos.webp'
+import vc3 from '../assets/gallery/2a-caminhada/video-circuito.webp'
+import vc4 from '../assets/gallery/2a-caminhada/video-autonomia.webp'
+import vc5 from '../assets/gallery/2a-caminhada/video-inclusao.webp'
+import vretro from '../assets/gallery/1a-caminhada/video-retrospectiva.webp'
 
 import c1 from '../assets/gallery/1o-congresso/foto-01.webp'
 import c1t from '../assets/gallery/1o-congresso/foto-01-thumb.webp'
@@ -393,6 +399,11 @@ export const EVENTS = [
       { id: 'v2a-1', title: 'Parte 1: Chegada e voluntários', youtube: 's5vUQkPgKL8', poster: v1, width: 1920, height: 1080 },
       { id: 'v2a-2', title: 'Parte 2: Programação no palco', youtube: 'P-LV4ip5kXs', poster: v2, width: 1920, height: 1080 },
       { id: 'v2a-3', title: 'Parte 3: A noite e a caminhada', youtube: 'ztpYoDfjcyY', poster: v3, width: 1920, height: 1080 },
+      { id: 'v2a-4', title: 'Acolhimento e solidariedade', youtube: 'k6e2qE_BF68', poster: vc1, width: 1920, height: 1080 },
+      { id: 'v2a-5', title: 'Melhores momentos', youtube: 'X3qCD0c5Rto', poster: vc2, width: 1920, height: 1080 },
+      { id: 'v2a-6', title: 'Circuito de atividades', youtube: 'x6d9tKMSFzE', poster: vc3, width: 1920, height: 1080 },
+      { id: 'v2a-7', title: 'Autonomia se constrói com apoio', youtube: 'F8gwTkCBws8', poster: vc4, width: 1920, height: 1080 },
+      { id: 'v2a-8', title: 'Inclusão em cada detalhe', youtube: 'fT8VOgDtES4', poster: vc5, width: 1920, height: 1080 },
     ],
   },
   {
@@ -445,7 +456,9 @@ export const EVENTS = [
         caption: 'Encontro de voluntários e apoiadores',
       },
     ],
-    videos: [],
+    videos: [
+      { id: 'v1a-1', title: 'Retrospectiva', youtube: 'EldNNqWsBx0', poster: vretro, width: 1920, height: 1080 },
+    ],
   },
 ]
 

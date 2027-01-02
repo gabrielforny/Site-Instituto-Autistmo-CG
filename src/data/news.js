@@ -2,6 +2,8 @@ import reuniao from '../assets/news/subprefeito-reuniao.jpg'
 import reuniaoThumb from '../assets/news/subprefeito-reuniao-thumb.jpg'
 import cartaz from '../assets/event/caminhada-2027.jpg'
 import cartazThumb from '../assets/event/caminhada-2027-800.jpg'
+import tatame from '../assets/news/tatame-inclusivo.webp'
+import tatameThumb from '../assets/news/tatame-inclusivo-thumb.webp'
 import congresso from '../assets/news/congresso-capa.webp'
 import congressoThumb from '../assets/news/congresso-capa-thumb.webp'
 
@@ -16,6 +18,28 @@ import congressoThumb from '../assets/news/congresso-capa-thumb.webp'
 export const NEWS_TYPES = ['Notícia', 'Evento', 'Reunião', 'Podcast', 'Ação social', 'Comunicado']
 
 export const NEWS = [
+  {
+    id: 'tatame-inclusivo-ma-team-2027',
+    type: 'Evento',
+    date: '2027-01-02',
+    title: 'MA Team recebe o primeiro treinamento de 2027: Tatame Inclusivo – Artes Marciais para Todos',
+    summary:
+      'No dia 9 de janeiro de 2027, a MA Team recebe o treinamento Tatame Inclusivo, voltado a profissionais das artes marciais e da Educação Física que querem ensinar com inclusão.',
+    image: tatame,
+    thumb: tatameThumb,
+    imageFit: 'contain',
+    imageBg: '#004aad',
+    imageAlt:
+      'Cartaz do treinamento Tatame Inclusivo – Artes Marciais para Todos, em 09/01/2027, das 9h às 14h, na Escola de Artes Marciais MA Team, com Joyce Novarino e Maicon Alarcão',
+    body: [
+      'No dia 9 de janeiro de 2027, a MA Team será palco de um importante encontro de conhecimento, capacitação e conscientização: o treinamento Tatame Inclusivo – Artes Marciais para Todos.',
+      'A iniciativa tem como objetivo ampliar o conhecimento de profissionais das artes marciais e da Educação Física sobre o ensino inclusivo, oferecendo ferramentas e estratégias para acolher, ensinar e potencializar o desenvolvimento de pessoas com Transtorno do Espectro Autista (TEA).',
+      '📅 Data e horário: 09/01/2027, das 9h às 14h.',
+      '📍 Local: MA Team – Escola de Artes Marciais, Rua Guerreiro de Farias, nº 352.',
+      '📲 Informações e inscrições: WhatsApp (21) 98226-5388.',
+      'Porque incluir vai muito além de abrir as portas: é preciso conhecer, compreender e estar preparado. A inclusão começa com a informação!',
+    ],
+  },
   {
     id: 'reuniao-subprefeito-3a-caminhada',
     type: 'Reunião',
