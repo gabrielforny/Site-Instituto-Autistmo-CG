@@ -30,6 +30,7 @@ O código está pronto. O ID de métricas do GA4 vai na variável `VITE_GA_MEASU
 | `gallery_page_cta_click` | clica em “Veja toda a nossa galeria” | `origin` |
 | `gallery_album_open` | abre um álbum da galeria | `event_id`, `origin` (`gallery` \| `direct`) |
 | `news_gallery_click` | clica em “Veja mais fotos…” na notícia | `news_id`, `event_id` |
+| `news_whatsapp_click` | clica no número ou no botão de WhatsApp da notícia | `news_id`, `origin` (`texto` ou `botao`) |
 | `whatsapp_float_click` | clica no botão flutuante de WhatsApp | `origin` (caminho da página) |
 | `gallery_video_play` | toca um vídeo | `video_id` |
 

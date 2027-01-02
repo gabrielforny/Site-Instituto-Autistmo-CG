@@ -12,6 +12,7 @@ import congressoThumb from '../assets/news/congresso-capa-thumb.webp'
 // exibição é sempre da data mais recente para a mais antiga).
 // type: 'Notícia' | 'Evento' | 'Reunião' | 'Podcast' | 'Ação social' | 'Comunicado'
 // date: AAAA-MM-DD   body: lista de parágrafos   image/thumb: arquivos importados acima
+// whatsapp: { number, display, message, label } mostra o botão verde centralizado; um item do body { text } vira o número em destaque
 // imageFit: 'contain' (+ imageBg) para artes que não podem ser cortadas   gallery: { event, label } liga ao álbum da galeria
 // ---------------------------------------------------------------------------
 
@@ -31,12 +32,19 @@ export const NEWS = [
     imageBg: '#004aad',
     imageAlt:
       'Cartaz do treinamento Tatame Inclusivo – Artes Marciais para Todos, em 09/01/2027, das 9h às 14h, na Escola de Artes Marciais MA Team, com Joyce Novarino e Maicon Alarcão',
+    whatsapp: {
+      number: '5521982265388',
+      display: '(21) 98226-5388',
+      label: 'Faça já a sua inscrição pelo WhatsApp',
+      message:
+        'Olá! Vi a notícia do treinamento Tatame Inclusivo no site do Instituto Autismo Campo Grande e gostaria de informações e de fazer a minha inscrição.',
+    },
     body: [
       'No dia 9 de janeiro de 2027, a MA Team será palco de um importante encontro de conhecimento, capacitação e conscientização: o treinamento Tatame Inclusivo – Artes Marciais para Todos.',
       'A iniciativa tem como objetivo ampliar o conhecimento de profissionais das artes marciais e da Educação Física sobre o ensino inclusivo, oferecendo ferramentas e estratégias para acolher, ensinar e potencializar o desenvolvimento de pessoas com Transtorno do Espectro Autista (TEA).',
       '📅 Data e horário: 09/01/2027, das 9h às 14h.',
       '📍 Local: MA Team – Escola de Artes Marciais, Rua Guerreiro de Farias, nº 352.',
-      '📲 Informações e inscrições: WhatsApp (21) 98226-5388.',
+      { text: '📲 Informações e inscrições: WhatsApp' },
       'Porque incluir vai muito além de abrir as portas: é preciso conhecer, compreender e estar preparado. A inclusão começa com a informação!',
     ],
   },

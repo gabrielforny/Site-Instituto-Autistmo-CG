@@ -1509,3 +1509,28 @@ body:has(dialog[open]) .wa-float {
 .footer__credit a:hover {
   color: var(--orange-ink);
 }
+
+/* WhatsApp nas notícias: número em destaque e botão centralizado */
+.wa-link {
+  color: #14803f;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.wa-link:hover {
+  color: #0d5f2e;
+}
+.nmodal__cta {
+  display: flex;
+  justify-content: center;
+}
+.btn--whatsapp {
+  gap: 0.6rem;
+  background: #14803f; /* verde do WhatsApp escurecido para o texto branco ter contraste */
+  color: #fff;
+  text-align: center;
+}
+.btn--whatsapp:hover {
+  background: #0d5f2e;
+}

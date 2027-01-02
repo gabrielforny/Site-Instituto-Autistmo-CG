@@ -4,6 +4,7 @@ import Modal from './Modal'
 import Reveal from './Reveal'
 import { formatDateBR, newsSorted } from '../data/news'
 import { albumUrl } from '../data/gallery'
+import { whatsappLink } from '../config'
 import { track } from '../analytics'
 
 function Article({ item, onClose }) {
@@ -25,9 +26,40 @@ function Article({ item, onClose }) {
             <h3 id="news-title" className="nmodal__title">
               {item.title}
             </h3>
-            {item.body.map((par, i) => (
-              <p key={i}>{par}</p>
-            ))}
+            {item.body.map((par, i) =>
+              typeof par === 'string' ? (
+                <p key={i}>{par}</p>
+              ) : (
+                <p key={i}>
+                  {par.text}{' '}
+                  <a
+                    className="wa-link"
+                    href={whatsappLink(item.whatsapp.message, item.whatsapp.number)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track('news_whatsapp_click', { news_id: item.id, origin: 'texto' })}
+                  >
+                    {item.whatsapp.display}
+                    <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
+                  </a>
+                </p>
+              ),
+            )}
+            {item.whatsapp && (
+              <p className="nmodal__cta">
+                <a
+                  className="btn btn--whatsapp"
+                  href={whatsappLink(item.whatsapp.message, item.whatsapp.number)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('news_whatsapp_click', { news_id: item.id, origin: 'botao' })}
+                >
+                  <Icon name="whatsapp" size={22} />
+                  {item.whatsapp.label}
+                  <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
+                </a>
+              </p>
+            )}
             {item.gallery && (
               <p>
                 <a
